@@ -1,0 +1,34 @@
+title: Camellia Wiki
+description: Shared setting and writing wiki for the Camellia-verse and Sonderfeld
+
+# Project site at https://Dekxisosta.github.io/camellia-wiki
+# Set "url" to your GitHub Pages domain and change "baseurl" if the repo name differs.
+url: "https://Dekxisosta.github.io"
+baseurl: "/camellia-wiki"
+
+remote_theme: just-the-docs/just-the-docs
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+  - jekyll-seo-tag
+
+relative_links:
+  enabled: true
+  collections: true
+
+search_enabled: true
+heading_anchors: true
+color_scheme: dark
+
+aux_links:
+  "View on GitHub":
+    - "https://github.com/Dekxisosta/camellia-wiki"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - publish.sh
+  - publish.ps1
+  - vendor
