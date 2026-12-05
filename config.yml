@@ -1,0 +1,152 @@
+# Sveltia CMS / Decap CMS configuration for the Camellia wiki.
+# Edit the site at https://Dekxisosta.github.io/camellia-wiki/admin/
+
+backend:
+  name: github
+  repo: Dekxisosta/camellia-wiki
+  branch: main
+
+# Saves go straight to main, which rebuilds the site.
+publish_mode: simple
+
+media_folder: "assets/images"
+public_folder: "/camellia-wiki/assets/images"
+
+site_url: "https://Dekxisosta.github.io/camellia-wiki/"
+display_url: "https://Dekxisosta.github.io/camellia-wiki/"
+
+collections:
+  - name: "site_pages"
+    label: "Site pages"
+    files:
+      - name: "home"
+        label: "Home"
+        file: "index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Parent (exact title of the parent page)", name: "parent", widget: "string", required: false }
+          - { label: "Grand parent (exact title)", name: "grand_parent", widget: "string", required: false }
+          - { label: "Has children (landing pages only)", name: "has_children", widget: "boolean", required: false, default: false }
+          - { label: "Nav order", name: "nav_order", widget: "number", value_type: int, min: 1, default: 1 }
+          - { label: "Permalink", name: "permalink", widget: "string", required: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - name: "sonderfeld_home"
+        label: "Sonderfeld home"
+        file: "sonderfeld/index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Parent (exact title of the parent page)", name: "parent", widget: "string", required: false }
+          - { label: "Grand parent (exact title)", name: "grand_parent", widget: "string", required: false }
+          - { label: "Has children (landing pages only)", name: "has_children", widget: "boolean", required: false, default: true }
+          - { label: "Nav order", name: "nav_order", widget: "number", value_type: int, min: 1, default: 3 }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - name: "glossary"
+        label: "Glossary"
+        file: "glossary.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Parent (exact title of the parent page)", name: "parent", widget: "string", required: false }
+          - { label: "Grand parent (exact title)", name: "grand_parent", widget: "string", required: false }
+          - { label: "Has children (landing pages only)", name: "has_children", widget: "boolean", required: false, default: false }
+          - { label: "Nav order", name: "nav_order", widget: "number", value_type: int, min: 1, default: 4 }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - name: "contributing"
+        label: "Contributing"
+        file: "contributing.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Parent (exact title of the parent page)", name: "parent", widget: "string", required: false }
+          - { label: "Grand parent (exact title)", name: "grand_parent", widget: "string", required: false }
+          - { label: "Has children (landing pages only)", name: "has_children", widget: "boolean", required: false, default: false }
+          - { label: "Nav order", name: "nav_order", widget: "number", value_type: int, min: 1, default: 5 }
+          - { label: "Body", name: "body", widget: "markdown" }
+  - name: "verse"
+    label: "Verse"
+    folder: "verse"
+    extension: "md"
+    format: "frontmatter"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: ["nav_order", "title"]
+    description: "Setting pages: distortions, organizations, locations. index.md is the landing page."
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Parent (exact title of the parent page)", name: "parent", widget: "string", required: false, default: "The Camellia-verse" }
+      - { label: "Grand parent (exact title)", name: "grand_parent", widget: "string", required: false }
+      - { label: "Has children (landing pages only)", name: "has_children", widget: "boolean", required: false, default: false }
+      - { label: "Nav order", name: "nav_order", widget: "number", value_type: int, min: 1, default: 5 }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "verse_characters"
+    label: "Verse Characters"
+    folder: "verse/characters"
+    extension: "md"
+    format: "frontmatter"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: ["nav_order", "title"]
+    description: "Characters who belong to the verse or appear across projects."
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Parent (exact title of the parent page)", name: "parent", widget: "string", required: false, default: "Verse Characters" }
+      - { label: "Grand parent (exact title)", name: "grand_parent", widget: "string", required: false, default: "The Camellia-verse" }
+      - { label: "Has children (landing pages only)", name: "has_children", widget: "boolean", required: false, default: false }
+      - { label: "Nav order", name: "nav_order", widget: "number", value_type: int, min: 1, default: 3 }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "sonderfeld_story"
+    label: "Sonderfeld: Story"
+    folder: "sonderfeld/story"
+    extension: "md"
+    format: "frontmatter"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: ["nav_order", "title"]
+    description: "Script, voicelines, canon decisions."
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Parent (exact title of the parent page)", name: "parent", widget: "string", required: false, default: "Story" }
+      - { label: "Grand parent (exact title)", name: "grand_parent", widget: "string", required: false, default: "Sonderfeld" }
+      - { label: "Has children (landing pages only)", name: "has_children", widget: "boolean", required: false, default: false }
+      - { label: "Nav order", name: "nav_order", widget: "number", value_type: int, min: 1, default: 5 }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "sonderfeld_characters"
+    label: "Sonderfeld: Characters"
+    folder: "sonderfeld/characters"
+    extension: "md"
+    format: "frontmatter"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: ["nav_order", "title"]
+    description: "The Sonderfeld supporting cast."
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Parent (exact title of the parent page)", name: "parent", widget: "string", required: false, default: "Characters" }
+      - { label: "Grand parent (exact title)", name: "grand_parent", widget: "string", required: false, default: "Sonderfeld" }
+      - { label: "Has children (landing pages only)", name: "has_children", widget: "boolean", required: false, default: false }
+      - { label: "Nav order", name: "nav_order", widget: "number", value_type: int, min: 1, default: 8 }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "sonderfeld_anomalies"
+    label: "Sonderfeld: Anomalies"
+    folder: "sonderfeld/anomalies"
+    extension: "md"
+    format: "frontmatter"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: ["nav_order", "title"]
+    description: "The seven Anomalies and the lore overview."
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Parent (exact title of the parent page)", name: "parent", widget: "string", required: false, default: "Anomalies" }
+      - { label: "Grand parent (exact title)", name: "grand_parent", widget: "string", required: false, default: "Sonderfeld" }
+      - { label: "Has children (landing pages only)", name: "has_children", widget: "boolean", required: false, default: false }
+      - { label: "Nav order", name: "nav_order", widget: "number", value_type: int, min: 1, default: 8 }
+      - { label: "Body", name: "body", widget: "markdown" }
